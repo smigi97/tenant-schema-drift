@@ -55,8 +55,6 @@ final class TypeNormalizer
         $extra = str_ireplace('DEFAULT_GENERATED', '', $extra);
         $extra = preg_replace('/on update current_timestamp(\(\))?/i', 'on update CURRENT_TIMESTAMP', $extra) ?? $extra;
 
-        return strtolower(trim(preg_replace('/\s+/', ' ', $extra) ?? $extra)) === ''
-            ? ''
-            : trim(preg_replace('/\s+/', ' ', $extra) ?? $extra);
+        return trim(preg_replace('/\s+/', ' ', $extra) ?? $extra);
     }
 }
