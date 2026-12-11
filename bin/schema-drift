@@ -1,0 +1,23 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use SchemaDrift\Cli\Application;
+use SchemaDrift\Reader\MysqlSchemaReader;
+
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        break;
+    }
+}
+
+$app = new Application(
+    static fn (string $dsn, string $user, string $password) => new MysqlSchemaReader(new PDO($dsn, $user, $password)),
+    STDOUT,
+    STDERR,
+    (string) getenv('SCHEMA_DRIFT_PASSWORD'),
+);
+
+exit($app->run(array_slice($argv, 1)));

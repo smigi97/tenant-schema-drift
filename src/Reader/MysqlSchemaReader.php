@@ -18,7 +18,7 @@ use SchemaDrift\Schema\TypeNormalizer;
  * connection with read access to information_schema is enough to scan all of them.
  * Opening a connection per tenant would not scale to hundreds of tenants.
  */
-final class MysqlSchemaReader
+final class MysqlSchemaReader implements SchemaReader
 {
     public function __construct(private readonly PDO $pdo)
     {
