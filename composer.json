@@ -1,5 +1,5 @@
 {
-    "name": "robesend/tenant-schema-drift",
+    "name": "smigi97/tenant-schema-drift",
     "description": "CLI that finds schema drift between tenant databases in a database-per-tenant MySQL setup (portfolio project).",
     "type": "project",
     "license": "MIT",
