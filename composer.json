@@ -1,0 +1,25 @@
+{
+    "name": "robesend/tenant-schema-drift",
+    "description": "CLI that finds schema drift between tenant databases in a database-per-tenant MySQL setup (portfolio project).",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-json": "*",
+        "ext-pdo": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11"
+    },
+    "autoload": {
+        "psr-4": { "SchemaDrift\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "SchemaDrift\\Tests\\": "tests/" }
+    },
+    "bin": ["bin/schema-drift"],
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": { "sort-packages": true }
+}
